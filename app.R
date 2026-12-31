@@ -487,8 +487,8 @@ create_sequence_matrix <- function(data, subtitle, team = 'DET', side = 'Off', c
     geom_text(aes(label = tile_label), color = 'black', fontface = 'bold', size = 6.5, lineheight = 1.1) +
     scale_fill_gradient2(low = low_color, mid = mid_color, high = high_color, midpoint = 0,
                          name = paste0(color, " vs league avg")) +
-    scale_x_discrete(position = 'top', name = "2nd play") +
-    scale_y_discrete(name = "1st play") +
+    scale_x_discrete(position = 'top', name = "1st play") +
+    scale_y_discrete(name = "2nd play") +
     labs(
       title = paste0(team_name, if (side == 'Off') ' Offensive' else ' Defensive', ' Sequence Efficiency'),
       subtitle = subtitle,
@@ -1068,7 +1068,7 @@ ui <- navbarPage(
                       h4("Filter Settings", style = "color: #E63946; margin-top: 0px; margin-bottom: 15px; font-size: 18px;"),
                       fluidRow(
                         column(1,
-                               selectInput('t', 'Team', 
+                               selectInput('t_4', 'Team', 
                                            choices = unique(teams_colors_logos$team_abbr)[c(-19,-27,-30,-33)],
                                            selected = 'ARI')
                         ),
@@ -1760,7 +1760,7 @@ server <- function(input, output) {
   )
   
   observeEvent(input$apply_filters_4, {
-    applied_overview_4$tm <- input$t
+    applied_overview_4$tm <- input$t_4
     applied_overview_4$week <- input$week_4
     applied_overview_4$wp <- input$wp_4  
     applied_overview_4$dist <- or_all(input$dist, c('10+','10-7','6-4','3-1','GTG'))

@@ -46,7 +46,7 @@ jobs:
       uses: actions/cache@v5
       with:
         path: ${{ env.R_LIBS_USER }}
-        key: ${{ runner.os }}-${{ env.IMAGE_OS }}-r-${{ hashFiles('DESCRIPTION') }}
+        key: ${{ runner.os }}-${{ env.IMAGE_OS }}-r-${{ hashFiles('.github/workflows/update-nfl-data.yml') }}
         restore-keys: ${{ runner.os }}-${{ env.IMAGE_OS }}-r-
         
     - name: Install R dependencies
@@ -65,6 +65,9 @@ jobs:
     - name: Run data update script
       env:
         REBUILD_SEASONS: ${{ github.event.inputs.rebuild_seasons }}
+        GMAIL_USER: ${{ secrets.GMAIL_USER }}
+        GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+        SHINYAPPS_NAME: ${{ secrets.SHINYAPPS_NAME }}
       run: |
         Rscript -e "
         tryCatch({
@@ -97,6 +100,10 @@ jobs:
         echo "All data files confirmed to exist"
         
     - name: Deploy to shinyapps.io
+      env:
+        GMAIL_USER: ${{ secrets.GMAIL_USER }}
+        GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+        SHINYAPPS_NAME: ${{ secrets.SHINYAPPS_NAME }}
       run: |
         Rscript -e "
         tryCatch({

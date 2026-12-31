@@ -10,7 +10,6 @@ send_error_email <- function(subject, error_message) {
       return(FALSE)
     }
     
-    # Update this URL with your actual GitHub username
     repo_url <- "https://github.com/aeizen834/nfl-play-seq/actions"
     
     body_text <- paste0(
@@ -19,7 +18,7 @@ send_error_email <- function(subject, error_message) {
       "Error: ", error_message, "\n\n",
       "Please check the GitHub Actions log for more details:\n",
       repo_url, "\n\n",
-      "App URL: https://YOURUSERNAME.shinyapps.io/nfl-play-seq/"
+      "App URL: https://", Sys.getenv("SHINYAPPS_NAME"), ".shinyapps.io/nfl-play-seq/"
     )
     
     send.mail(
@@ -29,7 +28,7 @@ send_error_email <- function(subject, error_message) {
       body = body_text,
       smtp = list(
         host.name = "smtp.gmail.com",
-        port = 587,
+        port = 465,
         user.name = gmail_user,
         passwd = gmail_pass,
         ssl = TRUE
